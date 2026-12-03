@@ -51,7 +51,8 @@
 - `pange-delivery`：步骤 6、9 的验收、评审、交接、汇报。
 - `ponytail`：只决定「改多小」，不决定「该不该改」。
 - `think-*`：只读分析可借用，不并入流程；复杂缺陷优先 `/think-root-cause`。
-- `/ponytail-review`、`/code-review`：大改评审。
+- `/code-review`：两轴评审（规范 + 规格）；`/ponytail-review`：质量轴（正确性 / 风险 / 负载 / 必要性）。
+- `/ponytail-audit`：全仓体检、找可删代码（只读一次报告）；`/ponytail-debt`：`shortcut:` 债务清单。
 - 外部技能挂载（可选）：装了 mattpocock/skills 时，按 SKILL.md 挂载表在对应节点显式调用 grilling、tdd、code-review、diagnosing-bugs 等；未安装自动降级，流程不变。
 
 ## 典型用法

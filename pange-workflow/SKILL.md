@@ -23,7 +23,8 @@ description: >
 | 事项、方案、验收、DDL、接口、前端设计 | pange-plan-docs |
 | 验收、评审、提交、交接、汇报 | pange-delivery |
 | 复杂缺陷深挖根因 | think-root-cause（只读，默认不改） |
-| 大改评审 | /ponytail-review 或 /code-review |
+| 大改评审 | /code-review（规范 + 规格）+ /ponytail-review（质量 + 必要性） |
+| 全仓体检 / 找可删代码 | /ponytail-audit（只读，一次报告） |
 
 ## 外部技能挂载（可选）
 
@@ -169,6 +170,7 @@ DDL / DML 文件按项目规范命名与存放；开发环境可执行迁移；D
 - 流程自维护：若发现流程漏项或同一处反复卡，改三个 pange-* skill 中的一处并注「YYYY-MM-DD 复盘新增」；只加能落地的一条，不加口号。
 - 单个 SKILL.md 超过 200 行就拆 references/，主文件只留索引与「何时读取」表；超长模板先进 references。
 - 会话级复盘可按挂载表调用 retro；规则落点仍按本节。
+- 债务复查：grep `shortcut:` 标记，没有升级触发器的补触发器或排期，不留烂账；明细交 /ponytail-debt。
 
 ## 9. 提交
 默认停在未提交，用户明确说「提交」才动。

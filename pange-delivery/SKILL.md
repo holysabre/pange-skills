@@ -43,6 +43,10 @@ swag init         # 仅当改了 swagger 注释
 - 两轴分开报告、不合并排序：规范过规格不过 = 不过，反之亦然，不许一轴掩盖另一轴。
 - 仓库无书面规范时用 12 条 smell 兜底（启发式，非硬违规；工具能查的不审）：命名费解、重复代码、Feature Envy、Data Clumps、Primitive Obsession、重复 switch、Shotgun Surgery、Divergent Change、投机泛化、Message Chains、Middle Man、Refused Bequest。
 - 发现项分级：Critical（必修，阻塞）、Important（本次评审前修）、Minor（只记录进汇报「顺延项」，不顺手修）。
+- 质量顺序：正确 → 安全 → 扛得住负载 → 有测试 → 快 → 精简；两轴决定过不过，这个顺序决定先查什么。
+- 发现格式：现象（path:line）→ 具体后果（什么输入 / 场景）→ 最小修法 → 跳过的代价；给不出具体场景的不报。
+- 已标 `shortcut:` 上限的是决策，不算发现，除非预期负载已越界。
+- 质量轴分工：code-review 管规范 + 规格；/ponytail-review 管正确性 / 风险 / 负载 / 必要性；大改可都跑或按需选一。
 - 单人流程：大改（跨模块 / 动数据 / 改契约）优先按 pange-workflow 挂载表调 code-review，不可用则 /ponytail-review；小改按 5.5 的预期 diff 自检。
 - 团队流程：verifier 出报告，Lead 不复跑；评审结论由用户定。
 - 评审发现的问题回到 5.5 逐条对照，不直接扩大改动范围。

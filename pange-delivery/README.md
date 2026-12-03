@@ -30,7 +30,8 @@
 - 规范轴：仓库 README / lint / 既有约定。
 - 规格轴：验收标准逐条是否满足。
 - 两轴分开报告、不合并排序；发现项分 Critical / Important / Minor，Minor 只记录不修；仓库无书面规范时用 12 条 smell 兜底。
-- 大改跑 `/ponytail-review` 或 `/code-review`；团队由 verifier 出报告，Lead 不复跑。
+- 质量顺序：正确 → 安全 → 负载 → 测试 → 速度 → 精简；发现必须带具体场景（现象 → 后果 → 最小修法 → 跳过的代价），`shortcut:` 标注的不算发现。
+- 大改：`/code-review` 管规范 + 规格，`/ponytail-review` 管质量 + 必要性，可都跑或按需选；团队由 verifier 出报告，Lead 不复跑。
 
 ## 验收用例
 
