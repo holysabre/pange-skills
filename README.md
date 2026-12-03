@@ -1,20 +1,20 @@
 # pange-skills
 
-我在多种 agent harness（Qoder / DeepSeek Harness 等）上用的需求工作流技能集：把「先分析、先拍板、再动手、必须验证」固化成三个可执行技能。规则来自实际项目里反复出现的卡点，不是通用 prompt 合集。
+把「先分析、先拍板、再动手、必须验证」固化成一套可执行的需求工作流，适用于 Qoder、DeepSeek Harness 等 agent harness。规则来自实际项目里反复出现的卡点，不是通用 prompt 合集。
 
 ## 三个技能
 
 | 技能 | 何时用 | 负责 |
 |---|---|---|
-| `pange-workflow` | 任何需求、缺陷、发版任务开始 | 判模式、九步闸门、并行与子代理规则、硬边界 |
-| `pange-plan-docs` | 写事项、方案、验收、DDL、接口、前端设计 | B/P/D 清单、验收标准、任务纵切、方案九节、输入收集 |
-| `pange-delivery` | 改完代码、验收、上线、交接、汇报 | 真实命令验证、两轴评审、提交、发布与跨会话交接 |
+| `pange-workflow` | 任何需求、缺陷、发版任务开始 | 判模式、九步闸门、并行与子代理、外部技能挂载、硬边界 |
+| `pange-plan-docs` | 写事项、方案、验收、DDL、接口、前端设计 | B/P/D 清单、验收标准、任务卡（Interfaces / Expected）、方案九节 |
+| `pange-delivery` | 改完代码、验收、上线、交接、汇报 | 验证门禁、两轴评审分级、提交、发布与跨会话交接 |
 
-`pange-workflow` 是入口；另外两个是它在文档与交付阶段的展开，按 description 自动匹配，也可显式调用。
+`pange-workflow` 是入口；另外两个按 description 自动匹配，也可显式调用（如 `/pange-workflow`）。
 
 ## 流程一句话
 
-判模式（迭代 / 全新 / 热修缺陷 / 热修迭代）→ 只读分析 + 验收标准 → B/P/D 事项 → 拍板闭环 → 数据与接口设计 → 实现对照 → 验收 → 根因与复盘 → 批次提交。
+判模式（迭代 / 全新 / 热修缺陷 / 热修迭代）→ 只读分析 + 验收标准 → B/P/D 事项 → 拍板闭环 → 数据与接口设计 → 任务纵切与实现（评审分级、进度台账）→ 验收 → 根因与复盘 → 批次提交。
 
 | 模式 | 判据 | 关键不降级 |
 |---|---|---|
@@ -23,39 +23,82 @@
 | 热修缺陷 | 线上缺陷、立刻发版 | 根因证明、复现、回归、回滚 |
 | 热修迭代 | 小功能快速发版 | 验收、真实产物、提交说明 |
 
-## 使用
+## 安装
 
-本机仓库工作树就是一个 harness 的 skills 目录（DSH 为 `~/.dsh/skills`，Qoder 为 `~/.qoder/skills`）。新机器上：
+### 方式一：git clone（DSH / 任意 harness）
+
+技能目录就是一个普通目录，把仓库放进 harness 的 skills 路径即可：
 
 ```bash
-# 目标目录需为空，或先移走同名技能
+# DSH
 git clone git@github.com:holysabre/pange-skills.git ~/.dsh/skills
+
+# Qoder（全局）
+git clone git@github.com:holysabre/pange-skills.git ~/.qoder/skills
 ```
 
-无需注册，DSH 读取 `SKILL.md` 的 description 自动匹配。优先级：
+目标目录需为空，或先把同名技能移走。
+
+### 方式二：skills CLI（Qoder 等）
+
+```bash
+npx skills add holysabre/pange-skills -s '*' -g -a qoder --copy -y
+```
+
+- `-g` 装到用户级（Qoder 为 `~/.qoder/skills`）；项目级去掉 `-g`（`.qoder/skills`）。
+- `-a` 按 harness 换 agent 名；Windows 建议保留 `--copy`，避免符号链接权限问题。
+- 更新：`npx skills update -g`；clone 方式则 `git pull`。
+
+无需注册：harness 读取 `SKILL.md` 的 description 自动匹配触发。
+
+## 推荐配套：mattpocock/skills
+
+pange 把「执行器」环节交给成熟技能，自己只保留流程与闸门。**推荐安装** [`mattpocock/skills`](https://github.com/mattpocock/skills)，`pange-workflow` 会按「外部技能挂载」表在对应节点显式调用：
+
+| pange 节点 | 调用的技能 | 用在什么时候 |
+|---|---|---|
+| 拍板 | `grilling` | 待拍板项 ≥3 或决策相互依赖 |
+| 接口 / 术语 | `codebase-design`、`domain-modeling` | 模块边界有争议、术语冲突或需沉淀 ADR |
+| 实现 | `tdd` | 有测试框架的迭代 / 全新需求 |
+| 评审 | `code-review` | 跨模块 / 动数据 / 改契约的大改 |
+| 缺陷 | `diagnosing-bugs` | 偶发、难复现、回归类缺陷 |
+| 复盘 | `retro` | 会话级复盘 |
+
+安装（Qoder 全局示例）：
+
+```bash
+npx skills add mattpocock/skills -s '*' -g -a qoder --copy -y
+```
+
+- **可选依赖**：不装也能完整跑，所有节点自动降级为 pange 自带规则；装了只是增强，流程不变。
+- 只挂载上表技能；`to-spec`、`to-tickets`、`handoff`、`implement-spec` 是手动专用技能，不挂载。
+- 同一个 agent 只装一种分发方式（skills CLI 或插件），避免同名技能重复。
+- 验证锚点：`mattpocock/skills @ 793bb19`（2026-12-03）；技能名不存在时按未安装处理。
+
+## 使用
+
+优先级：
 
 > 本轮明确指令 > 仓库 README/AGENTS.md > pange-workflow > ponytail（只决定改多小）> 通用习惯
 
-单文件小改与纯问答不走流程；说「直接改 / 别废话」进入快速模式（验证与不提交不降级），说「正常模式」关闭。
+- 单文件小改与纯问答不走流程，直接做。
+- 说「直接改 / 别废话」进入快速模式：跳过方案确认，验证与「不提交」不降级。
+- 说「正常模式」关闭本流程。
+- 拍板未闭环不写业务代码；默认停在未提交，用户明确说「提交」才提交。
 
 ## 结构
 
 ```
-pange-workflow/   SKILL.md + README.md
-pange-plan-docs/  SKILL.md + README.md
-pange-delivery/   SKILL.md + README.md
+pange-workflow/   SKILL.md + README.md   工作流入口：模式、闸门、并行/子代理、挂载表
+pange-plan-docs/  SKILL.md + README.md   文档与设计：事项、验收、任务卡、方案、DDL、接口
+pange-delivery/   SKILL.md + README.md   验收与交付：验证门禁、评审分级、提交、交接
 ```
 
 - `SKILL.md`：给 agent 执行的规则，含触发范围与「不适用」。
 - `README.md`：给人看的导航，说明为什么存在、怎么触发、边界在哪，不复制规则全文。
-- 单个 `SKILL.md` 超过 200 行才拆 `references/`，主文件只留索引与「何时读取」表。
+- 两者不一致时以 `SKILL.md` 为准；单个 `SKILL.md` 超过 200 行才拆 `references/`。
 
 本仓库只跟踪 `pange-*` 专属技能；同目录下的其他技能属于本机安装，未纳入版本控制。
-
-## 可选增强（mattpocock/skills）
-
-装了 `mattpocock/skills` 时，`pange-workflow` 的「外部技能挂载」表会在对应节点显式调用 `grilling`、`tdd`、`code-review`、`diagnosing-bugs` 等技能；未安装时全部降级为 pange 自带规则，流程不变。
-验证锚点：`mattpocock/skills @ 793bb19`（2026-12-03）。
 
 ## 边界
 
@@ -65,4 +108,4 @@ pange-delivery/   SKILL.md + README.md
 
 - 规则只从实际返工、事故或反复卡点里加；一条能落地，不加口号，复盘新增注日期。
 - 触发范围写进 description，并写清「不适用」，减少误触发。
-- 改动先改 `SKILL.md`，再同步对应 `README.md`，两者不一致时以 `SKILL.md` 为准。
+- 改动先改 `SKILL.md`，再同步对应 `README.md`。
