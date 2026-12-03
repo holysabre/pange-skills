@@ -52,6 +52,11 @@ pange-delivery/   SKILL.md + README.md
 
 本仓库只跟踪 `pange-*` 专属技能；同目录下的其他技能属于本机安装，未纳入版本控制。
 
+## 可选增强（mattpocock/skills）
+
+装了 `mattpocock/skills` 时，`pange-workflow` 的「外部技能挂载」表会在对应节点显式调用 `grilling`、`tdd`、`code-review`、`diagnosing-bugs` 等技能；未安装时全部降级为 pange 自带规则，流程不变。
+验证锚点：`mattpocock/skills @ 793bb19`（2026-12-03）。
+
 ## 边界
 
 默认停在未提交，用户明确说「提交」才提交。不 push、不建 PR、不改 TAPD/工单、不部署、不删数据、不改线上配置、不上传资料库——除非明确要求。

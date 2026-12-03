@@ -32,7 +32,7 @@ swag init         # 仅当改了 swagger 注释
 ## 评审闸门
 
 - 两轴：**规范**（仓库 README / lint / 既有约定）+ **规格**（验收标准逐条是否满足）。两轴都过才算过。
-- 单人流程：大改（跨模块 / 动数据 / 改契约）跑 /ponytail-review 或 /code-review；小改按 5.5 的预期 diff 自检。
+- 单人流程：大改（跨模块 / 动数据 / 改契约）优先按 pange-workflow 挂载表调 code-review，不可用则 /ponytail-review；小改按 5.5 的预期 diff 自检。
 - 团队流程：verifier 出报告，Lead 不复跑；评审结论由用户定。
 - 评审发现的问题回到 5.5 逐条对照，不直接扩大改动范围。
 
