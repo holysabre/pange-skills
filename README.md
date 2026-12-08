@@ -7,8 +7,8 @@
 | 技能 | 何时用 | 负责 |
 |---|---|---|
 | `pange-workflow` | 任何需求、缺陷、发版任务开始 | 判模式、九步闸门、按端派发、并行与子代理、外部技能挂载、硬边界 |
-| `pange-plan-docs` | 写事项、方案、验收、DDL、接口、前端设计 | B/P/D 清单、验收标准、任务卡（Interfaces / Expected）、方案九节 |
-| `pange-delivery` | 改完代码、验收、上线、交接、汇报 | 验证门禁、两轴评审分级、提交、发布与跨会话交接 |
+| `pange-plan-docs` | 写事项、方案、验收、DDL、接口、前端设计、文档瘦身 | B/P/D 清单、验收标准、任务卡（Interfaces / Expected）、方案九节、agent-facing 文档规则 |
+| `pange-delivery` | 改完代码、验收、上线、交接、汇报、清理注释 | 验证门禁、两轴评审分级、注释审计、提交、发布与跨会话交接 |
 
 `pange-workflow` 是入口；另外两个按 description 自动匹配，也可显式调用（如 `/pange-workflow`）。
 
@@ -109,3 +109,4 @@ pange-delivery/   SKILL.md + README.md   验收与交付：验证门禁、评审
 - 规则只从实际返工、事故或反复卡点里加；一条能落地，不加口号，复盘新增注日期。
 - 触发范围写进 description，并写清「不适用」，减少误触发。
 - 改动先改 `SKILL.md`，再同步对应 `README.md`。
+- pange 自身文档按 no-prose 原则维护：能编码的不写成散文；不能编码的才留；改完记 before→after 字节，量化消融按需。
